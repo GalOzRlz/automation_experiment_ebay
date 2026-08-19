@@ -1,0 +1,28 @@
+[project]
+name = "ebay_testing"
+version = "0.1.0"
+description = "Ideas for testing automation with POM"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "allure-pytest>=2.16.0",
+    "playwright>=1.62.0",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-playwright>=0.9.0",
+    "pytest-xdist>=3.8.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = [
+    "--screenshot=only-on-failure",
+    "--video=retain-on-failure",
+    "--tracing=retain-on-failure",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.3",
+]
+
