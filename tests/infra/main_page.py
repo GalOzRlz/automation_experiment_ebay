@@ -1,11 +1,12 @@
 import contextlib
 import re
 from collections.abc import AsyncGenerator
+from typing import Any
 
 from playwright.async_api import Page
 
 from tests.infra.cart_page import CartPage
-from tests.infra.helpers import wait_for_url_to_change
+from tests.infra.utils import wait_for_url_to_change
 from tests.infra.item_page import ItemPage
 from tests.infra.page_object import ReturningElement
 
@@ -35,14 +36,15 @@ class MainSearchPage:
             "textbox", name=re.compile(r"^minimum .*$", re.IGNORECASE)
         )
         self.results_items = page.locator(".srp-results .s-card .s-card__link")
+        self.next_page_button = page.get_by_label("Go to next search page")
 
-    async def set_min_max_price(self, minimum: int, maximum: int):
+    async def set_min_max_price(self, minimum: float, maximum: float):
         await self.min_price_box.fill(str(minimum))
         await self.max_price_box.fill(str(maximum))
         await wait_for_url_to_change(self.page)
 
     @contextlib.asynccontextmanager
-    async def open_searched_item(self, num: int) -> AsyncGenerator[ItemPage]:
+    async def open_searched_item(self, num: int) -> AsyncGenerator[ItemPage, Any]:
         async with self.page.context.expect_page() as item_page:
             await self.results_items.nth(num).click()
 

@@ -1,0 +1,12 @@
+{
+  "$schema": "./test_scenarios.schema.json",
+  "scenarios": [
+    {
+      "name": "normal_shoes",
+      "item_name": "shoes",
+      "max_price": 100.0,
+      "items_count": 3,
+      "description": "Standard search with reasonable price and count"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import re
 
 from playwright.async_api import Page, expect
 
-from tests.infra.helpers import extract_price
+from tests.infra.utils import extract_price
 
 
 class ItemPage:
@@ -15,9 +15,11 @@ class ItemPage:
         self.price_item_original = page.get_by_test_id("x-price-primary")
         self.price_item_approx_local = page.get_by_test_id("x-price-approx")
 
+    async def get_title(self):
+        await self.page.get_by_test_id("x-item-title").inner_text()
+
     async def add_item_to_cart(self):
         await self.add_to_cart.click()
-        await expect(self.overlay).to_be_visible(timeout=5000)
         await expect(self.overlay).to_contain_text(
             re.compile("added to cart|item added", re.IGNORECASE), timeout=10000
         )

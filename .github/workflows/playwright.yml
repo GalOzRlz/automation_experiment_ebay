@@ -5,8 +5,10 @@ on:
 
 jobs:
   test:
-    timeout-minutes: 60
+    timeout-minutes: 20
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.61.0-noble
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -17,12 +19,12 @@ jobs:
           enable-cache: true
           python-version: "3.11"
 
-      - name: Ensure Playwright browsers are installed
+      - name: Install Playwright browser
         run: uv run playwright install --with-deps chromium
 
       - name: Run Playwright Tests
         run: |
-          uv run pytest --browser chromium --alluredir=allure-results
+          uv run pytest --alluredir=allure-results
         continue-on-error: true
 
       - name: Generate Allure Report

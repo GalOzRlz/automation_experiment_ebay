@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "E2E Test Scenarios",
+  "description": "Schema for eBay-style E2E test scenario definitions",
+  "type": "object",
+  "required": [
+    "scenarios"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional schema identifier"
+    },
+    "scenarios": {
+      "type": "array",
+      "description": "List of test scenarios to parametrize",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "item_name",
+          "max_price",
+          "items_count"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique identifier for the test case",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+          },
+          "item_name": {
+            "type": "string",
+            "description": "Search query string to enter into the search field"
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Maximum price filter value"
+          },
+          "items_count": {
+            "type": "integer",
+            "description": "Number of items to fetch/add to cart"
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable explanation of the scenario intent"
+          }
+        }
+      }
+    }
+  }
+}

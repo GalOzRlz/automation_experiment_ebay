@@ -1,24 +1,31 @@
+from os import environ
 from pathlib import Path
 
 import allure
 import pytest
 import pytest_asyncio
-
-@pytest.fixture(scope="function")
-async def open_ebay(eng_page):
-    eng_page.goto("https://www.ebay.com/")
-    yield eng_page
+from playwright.async_api import async_playwright
 
 
-@pytest.fixture(scope="function")
-async def eng_context(context):
-    yield await context.new_context(locale="en-US")
-
+@pytest_asyncio.fixture(scope="session")
+async def browser():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=environ.get("HEADED") == '1')
+        yield browser
+        await browser.close()
 
 @pytest_asyncio.fixture(scope="function")
-async def eng_page(us_context):
-    yield await us_context.new_page()
+async def context(browser):
+    ctx = await browser.new_context(
+        locale="en-US",
+    )
+    yield ctx
+    await ctx.close()
 
+@pytest_asyncio.fixture(scope="function")
+async def open_ebay(page):
+    page.goto("https://www.ebay.com/")
+    yield page
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
